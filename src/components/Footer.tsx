@@ -1,4 +1,5 @@
 import { Youtube, Instagram, MessageCircle } from "lucide-react";
+import { DISCORD_INVITE, YOUTUBE_URL } from "@/hooks/useDiscordWidget";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -20,7 +21,7 @@ const Footer = () => {
           {/* Social links */}
           <div className="flex items-center gap-4">
             <a
-              href="https://discord.gg/VPQfFpjvWc"
+              href={DISCORD_INVITE}
               target="_blank"
               rel="noopener noreferrer"
               className="w-10 h-10 rounded-full bg-muted flex items-center justify-center hover:bg-primary/20 hover:text-primary transition-colors"
@@ -28,7 +29,7 @@ const Footer = () => {
               <MessageCircle className="w-5 h-5" />
             </a>
             <a
-              href="https://youtube.com/@Sydev"
+              href={YOUTUBE_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="w-10 h-10 rounded-full bg-muted flex items-center justify-center hover:bg-primary/20 hover:text-primary transition-colors"

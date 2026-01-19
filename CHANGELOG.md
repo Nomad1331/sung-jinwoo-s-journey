@@ -4,6 +4,45 @@ All notable changes to the Gate of Greatness website will be documented in this 
 
 ---
 
+## [0.2.0] - 2026-01-19
+
+### Added
+- **Multi-Page Architecture**
+  - Created dedicated pages: Home, Ranks, Classes, Community, About
+  - Implemented React Router navigation between pages
+  - Added back navigation links on all pages
+  
+- **Live Discord Integration**
+  - Added `useDiscordWidget` hook for real-time Discord stats
+  - Displays live online member count from Discord widget API
+  - Shows active member avatars with status indicators
+  - Auto-refreshes every 60 seconds
+  
+- **Community Page**
+  - Live Discord stats with member avatars
+  - YouTube channel link
+  - Instagram coming soon placeholder
+  - Platform status indicators
+
+- **Enhanced Pages**
+  - Ranks page with detailed perks for each rank
+  - Classes page with lore, strengths, and weaknesses
+  - About page with community story and mission
+
+### Changed
+- Updated Discord invite link to `https://discord.gg/Yv9WbzeWcy`
+- Updated YouTube link to `https://www.youtube.com/@Sydevvv`
+- Refactored Navbar for multi-page navigation with active states
+- Simplified home page with feature preview cards
+- Hero section now shows live online count
+
+### Technical
+- Created centralized `useDiscordWidget.ts` hook
+- Added Discord server ID constant: `1445843089213362248`
+- All social links now use centralized constants
+
+---
+
 ## [0.1.0] - 2026-01-19
 
 ### Added
@@ -21,22 +60,16 @@ All notable changes to the Gate of Greatness website will be documented in this 
   - `HeroSection` - Epic gate portal with animated effects
   - `RankSystem` - Visual hunter rank progression display
   - `HunterClasses` - Showcase of all hunter class types
-  - `CommunityStats` - Live community statistics
+  - `FeaturesPreview` - Quick feature overview cards
   - `SocialLinks` - Platform hub for Discord, YouTube, Instagram
   - `Footer` - Themed footer with community branding
+  - `Navbar` - Responsive navigation with mobile menu
   
 - **Pages**
   - Updated Index page with full landing experience
   
 - **Assets**
   - Generated hero gate portal image
-  
-### Technical
-- Updated tailwind.config.ts with custom colors and animations
-- Updated index.css with design system tokens
-- Structured components in organized folders
-
----
 
 ### SEO & Meta
 - Updated index.html with proper title, description, and meta tags

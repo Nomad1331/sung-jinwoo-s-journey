@@ -1,10 +1,21 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
+import { DISCORD_INVITE } from "@/hooks/useDiscordWidget";
+
+const navLinks = [
+  { name: "Home", path: "/" },
+  { name: "Ranks", path: "/ranks" },
+  { name: "Classes", path: "/classes" },
+  { name: "Community", path: "/community" },
+  { name: "About", path: "/about" },
+];
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -13,12 +24,6 @@ const Navbar = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    element?.scrollIntoView({ behavior: "smooth" });
-    setIsMobileMenuOpen(false);
-  };
 
   return (
     <nav
@@ -31,39 +36,34 @@ const Navbar = () => {
       <div className="container mx-auto px-6">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <div className="flex items-center gap-2">
+          <Link to="/" className="flex items-center gap-2">
             <span className="font-display text-lg font-bold text-primary text-glow-subtle">
               GoG
             </span>
             <span className="hidden sm:block font-body text-sm text-muted-foreground">
               Gate of Greatness
             </span>
-          </div>
+          </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            <button
-              onClick={() => scrollToSection("ranks")}
-              className="font-body text-sm text-muted-foreground hover:text-primary transition-colors"
-            >
-              Ranks
-            </button>
-            <button
-              onClick={() => scrollToSection("classes")}
-              className="font-body text-sm text-muted-foreground hover:text-primary transition-colors"
-            >
-              Classes
-            </button>
-            <button
-              onClick={() => scrollToSection("about")}
-              className="font-body text-sm text-muted-foreground hover:text-primary transition-colors"
-            >
-              About
-            </button>
+          <div className="hidden md:flex items-center gap-6">
+            {navLinks.map((link) => (
+              <Link
+                key={link.path}
+                to={link.path}
+                className={`font-body text-sm transition-colors ${
+                  location.pathname === link.path
+                    ? "text-primary"
+                    : "text-muted-foreground hover:text-primary"
+                }`}
+              >
+                {link.name}
+              </Link>
+            ))}
             <Button
               size="sm"
               className="font-display bg-primary text-primary-foreground hover:bg-primary/90"
-              onClick={() => window.open("https://discord.gg/VPQfFpjvWc", "_blank")}
+              onClick={() => window.open(DISCORD_INVITE, "_blank")}
             >
               Join Discord
             </Button>
@@ -80,30 +80,26 @@ const Navbar = () => {
 
         {/* Mobile Navigation */}
         {isMobileMenuOpen && (
-          <div className="md:hidden py-4 border-t border-border">
+          <div className="md:hidden py-4 border-t border-border bg-background/95 backdrop-blur-md">
             <div className="flex flex-col gap-4">
-              <button
-                onClick={() => scrollToSection("ranks")}
-                className="font-body text-sm text-muted-foreground hover:text-primary transition-colors text-left"
-              >
-                Ranks
-              </button>
-              <button
-                onClick={() => scrollToSection("classes")}
-                className="font-body text-sm text-muted-foreground hover:text-primary transition-colors text-left"
-              >
-                Classes
-              </button>
-              <button
-                onClick={() => scrollToSection("about")}
-                className="font-body text-sm text-muted-foreground hover:text-primary transition-colors text-left"
-              >
-                About
-              </button>
+              {navLinks.map((link) => (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className={`font-body text-sm transition-colors ${
+                    location.pathname === link.path
+                      ? "text-primary"
+                      : "text-muted-foreground hover:text-primary"
+                  }`}
+                >
+                  {link.name}
+                </Link>
+              ))}
               <Button
                 size="sm"
                 className="font-display bg-primary text-primary-foreground hover:bg-primary/90 w-full"
-                onClick={() => window.open("https://discord.gg/VPQfFpjvWc", "_blank")}
+                onClick={() => window.open(DISCORD_INVITE, "_blank")}
               >
                 Join Discord
               </Button>
