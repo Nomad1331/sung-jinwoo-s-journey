@@ -1,7 +1,12 @@
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 import heroGate from "@/assets/hero-gate.jpg";
+import { useDiscordWidget, DISCORD_INVITE } from "@/hooks/useDiscordWidget";
 
 const HeroSection = () => {
+  const { data: discordData } = useDiscordWidget();
+  const memberCount = discordData?.presence_count || 82;
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image */}
@@ -9,12 +14,11 @@ const HeroSection = () => {
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${heroGate})` }}
       >
-        {/* Overlay gradients */}
         <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/50 to-background" />
         <div className="absolute inset-0 bg-gradient-to-r from-background/60 via-transparent to-background/60" />
       </div>
 
-      {/* Floating particles effect */}
+      {/* Floating particles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {[...Array(20)].map((_, i) => (
           <div
@@ -32,7 +36,6 @@ const HeroSection = () => {
 
       {/* Content */}
       <div className="relative z-10 container mx-auto px-6 text-center">
-        {/* System-style notification */}
         <div className="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full border border-primary/30 bg-card/50 backdrop-blur-sm animate-fade-in-up">
           <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
           <span className="text-sm font-body text-muted-foreground">
@@ -40,14 +43,12 @@ const HeroSection = () => {
           </span>
         </div>
 
-        {/* Main title */}
         <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold mb-6 tracking-wider animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
           <span className="text-glow text-primary">GATE</span>
           <span className="text-foreground"> OF </span>
           <span className="text-glow text-primary">GREATNESS</span>
         </h1>
 
-        {/* Subtitle */}
         <p className="font-body text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto mb-4 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
           Enter the realm of Shadows. Rise through the ranks.
         </p>
@@ -55,12 +56,11 @@ const HeroSection = () => {
           Join Sydev's elite community of hunters.
         </p>
 
-        {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
           <Button 
             size="lg" 
             className="font-display text-lg px-8 py-6 gate-glow-intense bg-primary hover:bg-primary/90 text-primary-foreground"
-            onClick={() => window.open('https://discord.gg/VPQfFpjvWc', '_blank')}
+            onClick={() => window.open(DISCORD_INVITE, '_blank')}
           >
             ENTER THE GATE
           </Button>
@@ -68,17 +68,19 @@ const HeroSection = () => {
             variant="outline" 
             size="lg"
             className="font-display text-lg px-8 py-6 border-primary/50 text-primary hover:bg-primary/10"
-            onClick={() => document.getElementById('ranks')?.scrollIntoView({ behavior: 'smooth' })}
+            asChild
           >
-            VIEW RANKS
+            <Link to="/ranks">VIEW RANKS</Link>
           </Button>
         </div>
 
-        {/* Stats preview */}
+        {/* Stats */}
         <div className="mt-16 grid grid-cols-3 gap-8 max-w-lg mx-auto animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
           <div className="text-center">
-            <p className="font-display text-3xl md:text-4xl font-bold text-primary text-glow-subtle">82+</p>
-            <p className="font-body text-sm text-muted-foreground">HUNTERS</p>
+            <p className="font-display text-3xl md:text-4xl font-bold text-primary text-glow-subtle">
+              {memberCount}+
+            </p>
+            <p className="font-body text-sm text-muted-foreground">ONLINE</p>
           </div>
           <div className="text-center">
             <p className="font-display text-3xl md:text-4xl font-bold text-primary text-glow-subtle">6</p>
