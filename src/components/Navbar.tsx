@@ -12,6 +12,18 @@ const navLinks = [
   { name: "About", path: "/about" },
 ];
 
+// Leveling System special button styles
+const levelingButtonStyles = `
+  relative font-display text-sm font-bold px-4 py-2 rounded-lg
+  bg-gradient-to-r from-purple-700 via-violet-600 to-purple-700
+  text-white shadow-lg
+  border border-purple-400/40
+  hover:shadow-[0_0_25px_hsl(280_70%_50%/0.6),inset_0_1px_0_hsl(280_70%_70%/0.4)]
+  transition-all duration-300 transform hover:scale-105
+  before:absolute before:inset-0 before:rounded-lg before:bg-gradient-to-b before:from-white/20 before:to-transparent before:opacity-60
+  after:absolute after:inset-[2px] after:rounded-md after:bg-gradient-to-b after:from-purple-600/80 after:via-violet-700/90 after:to-purple-900/80 after:-z-10
+`;
+
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -60,6 +72,17 @@ const Navbar = () => {
                 {link.name}
               </Link>
             ))}
+            
+            {/* Special Leveling System Button */}
+            <Link
+              to="/leveling-system"
+              className={levelingButtonStyles}
+            >
+              <span className="relative z-10 flex items-center gap-1">
+                ⚔️ Leveling System
+              </span>
+            </Link>
+            
             <Button
               size="sm"
               className="font-display bg-primary text-primary-foreground hover:bg-primary/90"
@@ -96,6 +119,18 @@ const Navbar = () => {
                   {link.name}
                 </Link>
               ))}
+              
+              {/* Special Leveling System Button - Mobile */}
+              <Link
+                to="/leveling-system"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={`${levelingButtonStyles} text-center`}
+              >
+                <span className="relative z-10 flex items-center justify-center gap-1">
+                  ⚔️ Leveling System
+                </span>
+              </Link>
+              
               <Button
                 size="sm"
                 className="font-display bg-primary text-primary-foreground hover:bg-primary/90 w-full"

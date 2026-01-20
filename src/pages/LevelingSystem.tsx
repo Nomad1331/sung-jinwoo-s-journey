@@ -30,13 +30,10 @@ const FeatureShowcase = ({ title, description, images, icon: Icon, reverse = fal
     <div className={`flex flex-col ${reverse ? 'lg:flex-row-reverse' : 'lg:flex-row'} gap-8 lg:gap-16 items-center py-16 lg:py-24`}>
       {/* Text Content */}
       <div className={`flex-1 space-y-6 ${reverse ? 'lg:pl-8' : 'lg:pr-8'}`}>
-        <div className={`inline-flex items-center gap-3 px-4 py-2 rounded-full bg-gradient-to-r ${gradient} bg-opacity-10`}>
-          <Icon className="w-5 h-5 text-accent" />
-          <span className="font-display text-sm font-bold tracking-wider text-accent uppercase">{title}</span>
+        <div className={`inline-flex items-center gap-3 px-5 py-3 rounded-full bg-gradient-to-r ${gradient}`}>
+          <Icon className="w-6 h-6 text-white drop-shadow-lg" />
+          <span className="font-display text-base md:text-lg font-bold tracking-wider text-white uppercase drop-shadow-lg">{title}</span>
         </div>
-        <h3 className="font-display text-3xl md:text-4xl font-bold text-foreground leading-tight">
-          {title}
-        </h3>
         <p className="font-body text-lg text-muted-foreground leading-relaxed">
           {description}
         </p>

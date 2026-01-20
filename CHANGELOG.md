@@ -4,6 +4,35 @@ All notable changes to the Gate of Greatness website will be documented in this 
 
 ---
 
+## [0.5.0] - 2026-01-20
+
+### Added
+- **Leveling System Button in Navbar**
+  - Added special "⚔️ Leveling System" button to main navigation bar
+  - Prominent purple gradient with bevel effect and shadow glow
+  - Stands out as the core feature with unique styling
+  - Added to both desktop and mobile navigation menus
+  - Smooth hover effects with scale and enhanced glow
+
+### Changed
+- **Leveling System Showcase Titles**
+  - Removed duplicate h3 headings that repeated the boxed title
+  - Made boxed badge titles larger (text-base md:text-lg) for better visibility
+  - Changed badge text color to white with drop-shadow for high contrast
+  - Changed badge icon color to white with drop-shadow for consistency
+  - Badges now have full gradient background instead of semi-transparent
+
+### Removed
+- Removed the old hero button for Leveling System (now in navbar)
+- Removed duplicate title rendering in FeatureShowcase component
+
+### Technical
+- Created `levelingButtonStyles` constant for consistent button styling
+- Added proper z-index layering for bevel effect with before/after pseudo-elements
+- Used gradient overlays for glossy bevel appearance
+
+---
+
 ## [0.4.0] - 2026-01-20
 
 ### Added
