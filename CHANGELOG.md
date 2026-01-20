@@ -4,11 +4,56 @@ All notable changes to the Gate of Greatness website will be documented in this 
 
 ---
 
+## [0.4.0] - 2026-01-20
+
+### Added
+- **Complete Leveling System Showcase Redesign**
+  - Removed "Sydev's official project" — it's a community project, not Sydev's
+  - Stunning alternating layout sections with text on one side, images on other
+  - Creative stacked cards effect for image displays with rotation on hover
+  - Glowing borders with animated shine effects on all screenshots
+  - Decorative corner elements on all image frames
+  - Per-feature unique gradient colors (cyan, purple, yellow, pink, etc.)
+
+- **8 Feature Showcases with Real Screenshots**
+  - Hunter Dashboard: Full profile view with stats radar chart (user uploaded)
+  - Connect with Hunters: Friends list with duels feature (user uploaded)
+  - Hunter Rankings: Global leaderboard with filters
+  - Progress Analytics: XP tracking, weekly summaries, all-time stats
+  - Unlock Achievements: 45+ achievements with mythic/legendary tiers
+  - Reward Centre: Custom rewards system with credits
+  - Join Guilds: Guild creation and team battles
+  - Discord Integration: Slash commands and bot features
+
+- **New Stats Bar Section**
+  - Shows: 45+ Achievements, 6 Hunter Stats, E→S Rank Progression, ∞ Quests
+
+- **Enhanced Visual Effects**
+  - Dramatic radial gradient backgrounds
+  - More floating particles
+  - Hover glow amplification on all images
+  - Shine sweep animation on image hover
+  - Gradient text with drop-shadow effects
+
+### Changed
+- Hero section completely redesigned with larger typography
+- Removed old single-image showcase, replaced with 8 alternating sections
+- Updated CTA copy to "ENTER THE SYSTEM" and "BEGIN YOUR AWAKENING"
+- Badge now shows "COMMUNITY PROJECT • LIVE NOW" instead of Sydev reference
+
+### Technical
+- Added 8 new screenshot assets for app features
+- Created reusable `FeatureShowcase` component with flexible props
+- Implemented stacked card CSS effect with transform rotations
+- Added per-section custom gradient configurations
+
+---
+
 ## [0.3.0] - 2026-01-20
 
 ### Added
 - **Leveling System Showcase Page**
-  - New `/leveling-system` route featuring Sydev's official Quest & Habit Tracker app
+  - New `/leveling-system` route featuring the Quest & Habit Tracker app
   - Creative screenshot display with gradient frame and corner decorations
   - Floating XP/Level-up notification badges
   - Features grid showcasing Quests, Habits, Gates, Rank System, Goal Tracking, Level Up
