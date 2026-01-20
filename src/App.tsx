@@ -8,6 +8,7 @@ import Ranks from "./pages/Ranks";
 import Classes from "./pages/Classes";
 import Community from "./pages/Community";
 import About from "./pages/About";
+import LevelingSystem from "./pages/LevelingSystem";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -24,6 +25,7 @@ const App = () => (
           <Route path="/classes" element={<Classes />} />
           <Route path="/community" element={<Community />} />
           <Route path="/about" element={<About />} />
+          <Route path="/leveling-system" element={<LevelingSystem />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

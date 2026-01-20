@@ -74,8 +74,23 @@ const HeroSection = () => {
           </Button>
         </div>
 
+        {/* Special Leveling System Button */}
+        <div className="mt-8 animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
+          <Link to="/leveling-system">
+            <Button 
+              size="lg"
+              className="font-display text-lg px-10 py-7 relative overflow-hidden bg-gradient-to-r from-accent via-primary to-accent bg-[length:200%_100%] animate-[shimmer_2s_ease-in-out_infinite] text-accent-foreground shadow-[0_0_30px_hsl(var(--accent)/0.4),0_0_60px_hsl(var(--accent)/0.2)] hover:shadow-[0_0_40px_hsl(var(--accent)/0.6),0_0_80px_hsl(var(--accent)/0.3)] transition-all duration-300 border border-accent/50"
+            >
+              <span className="relative z-10 flex items-center gap-2">
+                ⚔️ TRY THE LEVELING SYSTEM
+              </span>
+            </Button>
+          </Link>
+          <p className="font-body text-sm text-accent/70 mt-2">Sydev's Official Quest & Habit Tracker</p>
+        </div>
+
         {/* Stats */}
-        <div className="mt-16 grid grid-cols-3 gap-8 max-w-lg mx-auto animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
+        <div className="mt-12 grid grid-cols-3 gap-8 max-w-lg mx-auto animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
           <div className="text-center">
             <p className="font-display text-3xl md:text-4xl font-bold text-primary text-glow-subtle">
               {memberCount}+

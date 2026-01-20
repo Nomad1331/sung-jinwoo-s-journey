@@ -4,6 +4,30 @@ All notable changes to the Gate of Greatness website will be documented in this 
 
 ---
 
+## [0.3.0] - 2026-01-20
+
+### Added
+- **Leveling System Showcase Page**
+  - New `/leveling-system` route featuring Sydev's official Quest & Habit Tracker app
+  - Creative screenshot display with gradient frame and corner decorations
+  - Floating XP/Level-up notification badges
+  - Features grid showcasing Quests, Habits, Gates, Rank System, Goal Tracking, Level Up
+  - Multiple CTAs linking to `https://sololevelling-app.vercel.app/`
+
+- **Special Hero Button**
+  - Added prominent "TRY THE LEVELING SYSTEM" button on home hero
+  - Animated shimmer gradient effect (purple-blue to cyan)
+  - Intense glow shadow effect for maximum visibility
+  - Links to dedicated showcase page
+
+### Technical
+- Added `shimmer` keyframe animation for gradient button effects
+- Created `LevelingSystem.tsx` page component
+- Added route for `/leveling-system` in App.tsx
+- Captured and saved screenshot of the Leveling System app
+
+---
+
 ## [0.2.0] - 2026-01-19
 
 ### Added
