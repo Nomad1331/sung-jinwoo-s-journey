@@ -7,7 +7,7 @@
  * Design System: Dark, mysterious, with glowing cyan/blue Shadow Monarch energy
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @layer base {
   :root {
@@ -90,11 +90,11 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Rajdhani', 'Inter', sans-serif;
+    font-family: 'Cinzel', 'Rajdhani', 'Inter', sans-serif;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Orbitron', sans-serif;
+    font-family: 'Cinzel', 'Orbitron', sans-serif;
   }
 }
 
