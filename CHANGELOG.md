@@ -4,6 +4,29 @@ All notable changes to the Gate of Greatness website will be documented in this 
 
 ---
 
+## [0.7.0] - 2026-01-21
+
+### Added
+- **Smooth Page Transitions with Framer Motion**
+  - Implemented animated page transitions across all routes
+  - Fade and slide effects for polished navigation experience
+  - Uses AnimatePresence for proper exit animations
+
+- **System Quest Notification Popup**
+  - Solo Leveling-inspired quest window appears on first visit
+  - Dramatic glowing borders and corner decorations
+  - Accept/Decline buttons with "QUEST ACCEPTED" animation
+  - Stores preference in localStorage to show only once
+  - Features rewards preview and Shadow Monarch theming
+
+### Fixed
+- **Cinzel Font Not Applying**
+  - Added `!important` to font-family declarations to ensure proper override
+  - Extended font application to all text elements (p, span, a, button, etc.)
+  - Font now consistently applies across preview and production
+
+---
+
 ## [0.6.0] - 2026-01-21
 
 ### Added
