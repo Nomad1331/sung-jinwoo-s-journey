@@ -90,11 +90,16 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Cinzel', 'Rajdhani', 'Inter', sans-serif;
+    font-family: 'Cinzel', 'Rajdhani', 'Inter', sans-serif !important;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Cinzel', 'Orbitron', sans-serif;
+    font-family: 'Cinzel', 'Orbitron', sans-serif !important;
+  }
+
+  /* Ensure Cinzel font on all text elements */
+  p, span, a, button, div, li, label, input, textarea {
+    font-family: 'Cinzel', 'Rajdhani', 'Inter', sans-serif;
   }
 }
 
