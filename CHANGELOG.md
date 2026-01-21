@@ -4,6 +4,31 @@ All notable changes to the Gate of Greatness website will be documented in this 
 
 ---
 
+## [0.6.0] - 2026-01-21
+
+### Added
+- **Cinzel Font Throughout**
+  - Replaced all fonts with elegant Cinzel typeface for a more regal, fantasy feel
+  - Applied to body text and headings for consistent typography
+
+- **Vercel SPA Routing Fix**
+  - Added `vercel.json` with rewrites config for proper client-side routing
+  - Fixes 404 errors when reloading on subpages (the SPA routing issue)
+
+### Changed
+- **Updated Leveling System Screenshots**
+  - Replaced Hunter Rankings image with better leaderboard screenshot
+  - Replaced Unlock Achievements image with full achievements grid view
+  - Replaced Join Guilds image with Guild Hall screenshot
+
+### Fixed
+- **404 Error on Page Reload (Vercel)**
+  - Issue: Refreshing any page except "/" showed a 404 NOT_FOUND error
+  - Cause: Vercel was trying to serve static files for routes like `/leveling-system` instead of serving `index.html` for the SPA router
+  - Fix: Created `vercel.json` with rewrite rule to serve `index.html` for all routes, letting React Router handle routing
+
+---
+
 ## [0.5.0] - 2026-01-20
 
 ### Added
